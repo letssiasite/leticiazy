@@ -4,13 +4,23 @@ document.addEventListener('DOMContentLoaded', () => {
     const closeBtn = document.querySelector('.close-btn');
 
     btn.addEventListener('click', () => {
+        const train = document.getElementById('train');
+        const trainSound = document.getElementById('train-sound');
+        
+        if (train && trainSound) {
+            trainSound.currentTime = 0;
+            trainSound.play().catch(e => console.log("Áudio bloqueado pelo navegador", e));
+            
+            train.classList.remove('passing-train');
+            void train.offsetWidth;
+            train.classList.add('passing-train');
+        }
+
         modal.classList.add('visible');
 
-        // Delay de 3 segundos antes de abrir o vídeo
         setTimeout(() => {
-            // Pode alterar o link abaixo para o vídeo que desejar!
             window.open('https://www.youtube.com/shorts/_4Qdh2gLqaE', '_blank');
-        }, 3000);
+        }, 5000);
     });
 
 

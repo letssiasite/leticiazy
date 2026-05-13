@@ -151,7 +151,6 @@ footer {
     box-shadow: 0 0 0 var(--black);
 }
 
-/* Modal styles */
 .modal {
     position: fixed;
     top: 0;
@@ -234,4 +233,25 @@ footer {
     .content {
         font-size: 1.1rem;
     }
+}
+
+#train {
+    position: fixed;
+    top: 50%;
+    left: 0;
+    transform: translate(150vw, -50%);
+    font-size: 8rem;
+    z-index: 2000;
+    white-space: nowrap;
+    pointer-events: none;
+    filter: drop-shadow(5px 5px 0 rgba(0, 0, 0, 0.4));
+}
+
+@keyframes passTrain {
+    0% { transform: translate(150vw, -50%); }
+    100% { transform: translate(-150vw, -50%); }
+}
+
+.passing-train {
+    animation: passTrain 4s linear forwards;
 }
